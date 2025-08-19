@@ -17,15 +17,15 @@ The problem is that step 2 is a human task that becomes a complex process. By pr
 
 ```json
 {
-  "@context": "https://github.com/GermanMT/vexgen/wiki/Extended-VEX-Spec-v0.1.0",
+  "@context": "https://github.com/securechaindev/securechain-vexgen/wiki/Thread-Intelligence-eXchange-(TIX)-Spec-v0.1.0",
   "@id": "https://github.com/GermanMT/VexGen",
   "author": "",
   "role": "Generate Automated TIX with Depex",
   "timestamp": "2023-01-08T18:02:03.647787998-06:00",
   "last_updated": "2023-01-08T18:02:03.647787998-06:00",
   "version": 1,
-  "tooling": "https://github.com/GermanMT/vexgen",
-  "extended_statements": [
+  "tooling": "https://github.com/securechaindev/securechain-vexgen",
+  "statements": [
     {
       "affected_component": "pycrypto",
       "affected_component_version": "2.0.1",
@@ -98,18 +98,18 @@ The problem is that step 2 is a human task that becomes a complex process. By pr
 }
 ```
 
-## Extendad VEX Struct Fields
+## Thread Intelligence eXchange Struct Fields
 The following table lists the fields in the document struct:
 
 | Field | Required | Description |
 | --- | --- | --- |
-| @context | ✓ | The URL linking to the Extended VEX context definition. |
+| @context | ✓ | The URL linking to the TIX context definition. |
 | @id | ✓ |  The IRI identifying the VEX document. |
 | author | ✓ | Author is the identifier for the author of the VEX statement. This field should ideally be a machine readable identifier such as an IRI, email address, etc. author MUST be an individual or organization. author identity SHOULD be cryptographically associated with the signature of the VEX document or other exchange mechanism. |
 | role | ✕ | role describes the role of the document author. |
 | timestamp | ✓ | Timestamp defines the time at which the document was issued. |ç
 | last_updated | ✕ | Date of last modification to the document. |
-| version | ✓ | Version is the document version. It must be incremented when any content within the Extended VEX document changes. |
+| version | ✓ | Version is the document version. It must be incremented when any content within the TIX document changes. |
 | tooling | ✕ | Tooling expresses how the VEX document and contained VEX statements were generated. It may specify tools or automated processes used in the document or statement generation. |
 
 ### Statement Assiting Information
