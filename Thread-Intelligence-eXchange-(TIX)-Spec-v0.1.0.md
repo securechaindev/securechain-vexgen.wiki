@@ -124,7 +124,7 @@ The following table lists the fields in the assisting information statement stru
 | exploits | ✕ | Exploits found for the vulnerability. |
 | priority | ✓ | The priority with which vulnerability should be addressed. |
 | status | ✓ | A statement MAY convey information about how status was determined and MAY reference other VEX information. See Status Labels below for valid values. |
-| justification | ✓ | or statements conveying a not_affected status, a VEX statement MUST include either a status justification informing why the product is not affected by the vulnerability. Justifications are fixed labels defined by VEX. See Status Justifications below for valid values. |
+| justification | ✓ | For statements conveying a not_affected status, a VEX statement MUST include either a status justification informing why the product is not affected by the vulnerability. Justifications are fixed labels defined by VEX. See Status Justifications below for valid values. |
 
 #### Vulnerability Fields
 The following table lists the fields in the vulnerability struct:
