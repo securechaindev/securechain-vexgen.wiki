@@ -27,20 +27,17 @@ The problem is that step 2 is a human task that becomes a complex process. By pr
   "tooling": "https://github.com/securechaindev/securechain-vexgen",
   "statements": [
     {
-      "affected_component": "pycrypto",
-      "affected_component_version": "2.0.1",
       "vulnerability": {
         "@id": "https://nvd.nist.gov/vuln/detail/CVE-2018-6594",
         "name": "CVE-2018-6594",
         "description": "lib/Crypto/PublicKey/ElGamal.py in PyCrypto through 2.6.1 generates weak ElGamal key parameters, which allows attackers to obtain sensitive information by reading ciphertext data (i.e., it does not have semantic security in face of a ciphertext-only attack). The Decisional Diffie-Hellman (DDH) assumption does not hold for PyCrypto's ElGamal implementation.",
         "CVSS": {
           "vuln_impact": 3.6,
-          "version": "3.0",
           "attack_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
         },
         "CWEs": [
           {
-            "@id": "https://cwe.mitre.org/data/definitions/416326.html",
+            "@id": "https://cwe.mitre.org/data/definitions/326.html",
             "name": "326",
             "description": "A weak encryption scheme can be subjected to brute force attacks that have a reasonable chance of succeeding using current attack methods and resources.",
             "consequences": {
@@ -67,12 +64,20 @@ The problem is that step 2 is a human task that becomes a complex process. By pr
           }
         ]
       },
-      "recheable_code": [
+      "products": [
+        {
+          "identifiers": {
+            "purl": "pkg:pypi/pycrypto@2.0.1"
+          }
+        }
+      ],
+      "reachable_code": [
         {
           "path_to_file": "vulnerability_assisting_information/main/files/paramiko_test.py",
           "used_artifacts": [
             {
               "artifact_name": "Transport",
+              "artifact_type": "classes",
               "used_in_lines": [
                 3,
                 21
@@ -84,7 +89,7 @@ The problem is that step 2 is a human task that becomes a complex process. By pr
       "exploits": [
         {
           "@id": "https://www.seebug.org/vuldb/ssvid-60160",
-          "description": "BUGTRAQ  ID: 53687\r\nCVE ID: CVE-2012-2417\r\n\r\nPyCrypto\u662f\u4f7f\u7528Python\u7f16\u5199\u7684\u52a0\u5bc6\u5de5\u5177\u5305\u3002\r\n\r\nPyCrypto 2.5\u4e4b\u524d\u7248\u672c\u5728\u4f7f\u7528ElGamal\u65b9\u6848\u751f\u6210\u5bc6\u94a5\u65f6\u5b58\u5728\u9519\u8bef\uff0c\u53ef\u9020\u6210\u7f29\u51cf\u5bc6\u94a5\u7a7a\u95f4\uff0c\u53ef\u88ab\u5229\u7528\u751f\u6210\u79c1\u94a5\uff0c\u83b7\u53d6\u654f\u611f\u4fe1\u606f\u3002\n0\npython 2.5.x\n\u5382\u5546\u8865\u4e01\uff1a\r\n\r\nPython\r\n------\r\n\u76ee\u524d\u5382\u5546\u5df2\u7ecf\u53d1\u5e03\u4e86\u5347\u7ea7\u8865\u4e01\u4ee5\u4fee\u590d\u8fd9\u4e2a\u5b89\u5168\u95ee\u9898\uff0c\u8bf7\u5230\u5382\u5546\u7684\u4e3b\u9875\u4e0b\u8f7d\uff1a\r\n\r\nwww.python.org",
+          "description": "Versions prior to PyCrypto 2.5 have a bug when using the ElGamal scheme to generate keys, which can lead to a reduction in key space and can be exploited to generate private keys and obtain confidential information.",
           "payload": ""
         }
       ],
@@ -117,9 +122,8 @@ The following table lists the fields in the assisting information statement stru
 
 | Field | Required | Description |
 | --- | --- | --- |
-| affected_component | ✓ | The name of the affected third party component. |
-| affected_component_version | ✓ | The version of the affected third party component. |
 | vulnerability | ✓ | The basic information about the vulnerability. |
+| products | ✕ | The affected software, hardware or systems by the vulnerability |
 | reachable_code | ✕ | Code where de affected component is used. Taking into account that the artefact of the affected component is listed in the vulnerability information. |
 | exploits | ✕ | Exploits found for the vulnerability. |
 | priority | ✓ | The priority with which vulnerability should be addressed. |
@@ -136,6 +140,12 @@ The following table lists the fields in the vulnerability struct:
 | description | ✓ | The description of the CVE. |
 | CVSS | ✕ | The impact score and the attack vector provided by the CVSS. |
 | CWEs | ✕ | The list of CWEs. |
+
+#### Product Fields
+
+| Field | Required | Description |
+| --- | --- | --- |
+| purl | ✕ | Package URL, is a standardized format for identifying and locating software packages and components. |
 
 #### CWE Fields
 The following table lists the fields in the CWE struct:
@@ -157,7 +167,7 @@ The following table lists the fields in the reachable code struct:
 | Field | Required | Description |
 | --- | --- | --- |
 | path_to_file | ✕ | The path to the file where artefacts of the affected component have been found. |
-| used_artifacts | ✕ | The name of the used artefact and the lines where it has been used. |
+| used_artifacts | ✕ | The name of the used artefact, the type of the artifacts and the lines where it has been used. |
 
 #### Exploit Fields
 The following table lists the fields in the exploit struct:
