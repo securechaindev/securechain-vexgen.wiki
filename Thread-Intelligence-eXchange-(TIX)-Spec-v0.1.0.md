@@ -38,29 +38,8 @@ The problem is that step 2 is a human task that becomes a complex process. By pr
         "CWEs": [
           {
             "@id": "https://cwe.mitre.org/data/definitions/326.html",
-            "name": "326",
+            "name": "CWE-326",
             "description": "A weak encryption scheme can be subjected to brute force attacks that have a reasonable chance of succeeding using current attack methods and resources.",
-            "consequences": {
-              "Scope": [
-                "Access Control",
-                "Confidentiality"
-              ],
-              "Impact": [
-                "Bypass Protection Mechanism",
-                "Read Application Data"
-              ],
-              "Note": "An attacker may be able to decrypt the data using brute force attacks."
-            },
-            "detection_methods": {
-              "@Detection_Method_ID": "DM-14",
-              "Method": "Automated Static Analysis",
-              "Description": "Automated static analysis, commonly referred to as Static Application Security Testing (SAST), can find some instances of this weakness by analyzing source code (or binary/compiled code) without having to execute it. Typically, this is done by building a model of data flow and control flow, then searching for potentially-vulnerable patterns that connect \"sources\" (origins of input) with \"sinks\" (destinations where the data interacts with external components, a lower layer such as the OS, etc.)",
-              "Effectiveness": "High"
-            },
-            "potential_mitigations": {
-              "Phase": "Architecture and Design",
-              "Description": "Use an encryption scheme that is currently considered to be strong by experts in the field."
-            }
           }
         ]
       },
@@ -155,11 +134,6 @@ The following table lists the fields in the CWE struct:
 | @id | ✓ | The IRI identifying the CWE. |
 | name | ✓ | The CWE ID of the vulnerability. |
 | description | ✓ | The description of the CWE. |
-| background_detail | ✕ | The background deatils about a CWE. |
-| consequences | ✕ | Risk consequences of a CWE. |
-| detection_methods | ✕ | Methods to detect a CWE. |
-| potential_mitigations | ✕ | Mitigation strategies for vulnerabilities related to a CWE. For each stage of the software development lifecycle. |
-| demonstrative_examples | ✕ | Examples of code demonstrating how to exploit or patch CWE-related vulnerabilities. |
 
 #### Reachable Code Fields
 The following table lists the fields in the reachable code struct:
