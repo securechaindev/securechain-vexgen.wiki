@@ -1,8 +1,8 @@
 # Introduction
-The Thread Intelligence eXchange (TIX) provides as much information as possible about a vulnerability. Using as base a [Vulnerability Exploitability eXchange (VEX)](https://www.cisa.gov/sites/default/files/2023-04/minimum-requirements-for-vex-508c.pdf) in [OpenVEX](https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md) format, helping to make vulnerability status reporting a less complex process.
+The Threat Intelligence eXchange (TIX) provides as much information as possible about a vulnerability. Using as base a [Vulnerability Exploitability eXchange (VEX)](https://www.cisa.gov/sites/default/files/2023-04/minimum-requirements-for-vex-508c.pdf) in [OpenVEX](https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md) format, helping to make vulnerability status reporting a less complex process.
 
-# Thread Intelligence eXchange Documents
-A Thread Intelligence eXchange document contains structured information grouped into different statements, one for each statement (vulnerability) appearing in the VEX.
+# Threat Intelligence eXchange Documents
+A Threat Intelligence eXchange document contains structured information grouped into different statements, one for each statement (vulnerability) appearing in the VEX.
 
 ## A Sample Scenario
 As an example, consider the following hypothetical scenario:
@@ -13,11 +13,11 @@ As an example, consider the following hypothetical scenario:
 
 The problem is that step 2 is a human task that becomes a complex process. By providing CVE-related information such as current exploits, CWEs and attack vector, the complexity of the task could be reduced. And further, one could prioritise those more acute cases that should be dealt with first.
 
-## Thread Intelligence eXchange Example
+## Threat Intelligence eXchange Example
 
 ```json
 {
-  "@context": "https://github.com/securechaindev/securechain-vexgen/wiki/Thread-Intelligence-eXchange-(TIX)-Spec-v0.1.0",
+  "@context": "https://github.com/securechaindev/securechain-vexgen/wiki/Threat-Intelligence-eXchange-(TIX)-Spec-v0.1.0",
   "@id": "https://github.com/GermanMT/VexGen",
   "author": "",
   "role": "Generate Automated TIX with Depex",
@@ -82,7 +82,7 @@ The problem is that step 2 is a human task that becomes a complex process. By pr
 }
 ```
 
-## Thread Intelligence eXchange Struct Fields
+## Threat Intelligence eXchange Struct Fields
 The following table lists the fields in the document struct:
 
 | Field | Required | Description |
