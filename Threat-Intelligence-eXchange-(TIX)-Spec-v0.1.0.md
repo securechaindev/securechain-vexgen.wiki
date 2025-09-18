@@ -57,6 +57,7 @@ The problem is that step 2 is a human task that becomes a complex process. By pr
             {
               "artifact_name": "Transport",
               "artifact_type": "classes",
+              "sources": ["osv", "ghsa", "securechain"],
               "used_in_lines": [
                 3,
                 21
@@ -141,7 +142,7 @@ The following table lists the fields in the reachable code struct:
 | Field | Required | Description |
 | --- | --- | --- |
 | path_to_file | ✕ | The path to the file where artefacts of the affected component have been found. |
-| used_artifacts | ✕ | The name of the used artefact, the type of the artifacts and the lines where it has been used. |
+| used_artifacts | ✕ | The name of the used artefact, the type of the artifacts, the sources where have been inferred and the lines where it has been used. |
 
 #### Exploit Fields
 The following table lists the fields in the exploit struct:
